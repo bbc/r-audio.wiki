@@ -6,6 +6,38 @@
 
 Component classes listed as **(private)** are not exported, but may be adding props to the descendant classes which are useful to document.
 
+# Index
+
+- **[Base components](#base-components)**
+  + [RAudioContext](#raudiocontext)
+  + [RComponent (private)](#rcomponent-private)
+  + [RAudioNode (private)](#raudionode-private)
+  + [RConnectableNode (private)](#rconnectablenode-private)
+  + [RScheduledSource (private)](#rscheduledsource-private)
+- **[Graph components](#graph-components)**
+  + [RPipeline](#rpipeline)
+  + [RSplit](#rsplit)
+  + [RCycle](#rcycle)
+  + [RSplitChannels](#rsplitchannels)
+- **[Audio Nodes](#audio-nodes)**
+  + [RAnalyser](#ranalyser)
+  + [RAudioWorklet](#raudioworklet)
+  + [RBiquadFilter](#rbiquadfilter)
+  + [RBufferSource](#rbuffersource)
+  + [RChannelMerger](#rchannelmerger)
+  + [RChannelSplitter](#rchannelsplitter)
+  + [RConstantSource](#rconstantsource)
+  + [RConvolver](#rconvolver)
+  + [RDelay](#rdelay)
+  + [RDynamicsCompressor](#rdynamicscompressor)
+  + [RGain](#rgain)
+  + [RIIRFilter](#riirfilter)
+  + [RMediaElementSource](#rmediaelementsource)
+  + [RMediaStreamSource](#rmediastreamsource)
+  + [ROscillator](#roscillator)
+  + [RStereoPanner](#rstereopanner)
+  + [RPanner](#rpanner)
+  + [RWaveShaper](#rwaveshaper)
 ---
 
 # Base components
