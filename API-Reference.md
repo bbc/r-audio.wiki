@@ -179,10 +179,63 @@ Corresponds to Web Audio `IIRFilterNode`.
 If the child is a function, it will be called every time the component is rendered. The first argument will be a proxy object with the following methods:
 * `getFrequencyResponse`
 
-  ,
-  RMediaElementSource,
-  RMediaStreamSource,
-  ROscillator,
-  RStereoPanner,
-  RPanner,
-  RWaveShaper
+
+
+
+## RMediaElementSource
+> extends RAudioNode
+
+Corresponds to Web Audio `MediaElementSourceNode`.
+
+#### Props:
+* `element`: a `HTMLMediaElement` used to construct the node
+
+
+
+## RMediaStreamSource
+> extends RAudioNode
+
+Corresponds to Web Audio `MediaStreamSourceNode`.
+
+#### Props:
+* `stream`: a `MediaStream` used to construct the node
+
+
+
+## ROscillator
+> extends RScheduledSource
+
+Corresponds to Web Audio `OscillatorNode`.
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RStereoPanner
+> extends RConnectableNode
+
+Corresponds to Web Audio `StereoPannerNode`.
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RPanner
+> extends RConnectableNode
+
+Corresponds to Web Audio `PannerNode`.
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RWaveShaper
+> extends RConnectableNode
+
+Corresponds to Web Audio `WaveShaperNode`.
+
+#### Props:
+* as specified in Web Audio
