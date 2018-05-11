@@ -41,25 +41,145 @@ Inherits from `RAudioNode`. Components which wrap nodes inheriting from the `Aud
 * `stop`: time when playback *end* should be scheduled (in seconds). If not specified, playback will either stop automatically (in case of a non-looped buffer source node) or will not stop until the node is removed, or a new stop time specified (in case of an oscillator, or a constant source node).
 
 # Audio Nodes
-These components correspond to non-deprecated `AudioNode`s in Web Audio.
+These components correspond to non-deprecated `AudioNode`s in Web Audio. Unless specified otherwise, their props are inherited from ancestor classes + identical to properties of the Web Audio objects.
+
+
 
 ## RAnalyser
+> extends RConnectableNode
+
 Corresponds to Web Audio `AnalyserNode`.
 
 #### Props:
-- 
+* as specified in Web Audio
 
-  RAudioWorklet,
-  RBiquadFilter,
-  RBufferSource,
-  RChannelMerger,
-  RChannelSplitter,
-  RConstantSource,
-  RConvolver,
-  RDelay,
-  RDynamicsCompressor,
-  RGain,
-  RIIRFilter,
+#### Children
+If the child is a function, it will be called every time the component is rendered. The first argument will be a proxy object with the following methods:
+* `getFloatFrequencyData`
+* `getByteFrequencyData`
+* `getFloatTimeDomainData`
+* `getByteTimeDomainData`
+
+
+
+## RAudioWorklet
+> extends RConnectableNode
+
+Corresponds to Web Audio `AudioWorkletNode`.
+
+#### Props:
+* `worklet` (String): the name of an instantiated `AudioWorklet` module. 
+
+
+
+## RBiquadFilter
+> extends RConnectableNode
+
+Corresponds to Web Audio `AnalyserNode`.
+
+#### Props:
+* as specified in Web Audio
+
+#### Children
+If the child is a function, it will be called every time the component is rendered. The first argument will be a proxy object with the following methods:
+* `getFrequencyResponse`
+
+
+
+## RBufferSource
+> extends RScheduledSource
+
+Corresponds to Web Audio `BufferSourceNode`.
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RChannelMerger
+> extends RConnectableNode
+
+Corresponds to Web Audio `ChannelMerger`.
+**Note:** if multiple nodes connect to `RChannelMerger`, each incoming connection is connected to a different channel
+
+#### Props:
+* as specified in Web Audio
+
+
+## RChannelSplitter
+> extends RConnectableNode
+
+Corresponds to Web Audio `ChannelSplitter`.
+**Note:** if `RChannelSplitter` connects to multiple nodes, each outgoing connection is connected from a different channel
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RConstantSource
+> extends RScheduledSource
+
+Corresponds to Web Audio `ConstantSourceNode`.
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RConvolver
+> extends RConnectableNode
+
+Corresponds to Web Audio `ConvolverNode`.
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RDelay
+> extends RConnectableNode
+
+Corresponds to Web Audio `DelayNode`.
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RDynamicsCompressor
+> extends RConnectableNode
+
+Corresponds to Web Audio `DynamicsCompressorNode`.
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RGain
+> extends RConnectableNode
+
+Corresponds to Web Audio `GainNode`.
+
+#### Props:
+* as specified in Web Audio
+
+
+
+## RIIRFilter
+> extends RConnectableNode
+
+Corresponds to Web Audio `IIRFilterNode`.
+
+#### Props:
+* as specified in Web Audio
+
+#### Children
+If the child is a function, it will be called every time the component is rendered. The first argument will be a proxy object with the following methods:
+* `getFrequencyResponse`
+
+  ,
   RMediaElementSource,
   RMediaStreamSource,
   ROscillator,
