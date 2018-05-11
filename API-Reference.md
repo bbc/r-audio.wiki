@@ -6,6 +6,8 @@
 
 Component classes listed as **(private)** are not exported, but may be adding props to the descendant classes which are useful to document.
 
+---
+
 # Base components
 
 ## RAudioContext
@@ -22,6 +24,9 @@ Base class for all components requiring an `AudioContext`. If a `RComponent` is 
 Inherits from `RComponent` and manages the lifecycle, connections and updates to an audio node.
 
 #### Props:
+* `connectToParam`: specifies a parameter of the destination node which the current node should connect to. If not specified, the node connects to the destination's input.
+* `connectFromChannel`: specifies the channel of the node's output signal which should connect to the destination.
+* `connectToChannel`: specifies the input channel of the destination which the node should connect to.
 * `transitionTime`: if specified, updates to params will be executed as a ramp over the specified time (in seconds). Use an object to specify different times for different params, like so:
 
 ```jsx
@@ -29,6 +34,7 @@ Inherits from `RComponent` and manages the lifecycle, connections and updates to
 ```
 
 * `transitionCurve`: sets the curve used for ramps an be set either to `linear` or `exponential`.  Use an object to specify different curves for different params.
+* `disconnected`: a boolean attribute determining whether the node should connect to its destination or not.
 
 ## RConnectableNode (private)
 Inherits from `RAudioNode`. Represents any `RAudioNode` that can be connected *to*. Handles disconnection from parent nodes in a pipeline.
@@ -39,6 +45,27 @@ Inherits from `RAudioNode`. Components which wrap nodes inheriting from the `Aud
 #### Props:
 * `start`: time when playback should be scheduled (in seconds). If not specified, playback will not start.
 * `stop`: time when playback *end* should be scheduled (in seconds). If not specified, playback will either stop automatically (in case of a non-looped buffer source node) or will not stop until the node is removed, or a new stop time specified (in case of an oscillator, or a constant source node).
+
+---
+
+# Graph components
+
+## RPipeline
+Connects its children in a series, i.e. for a list of children [A,B,C] the connections will be A -> B -> C.
+
+## RSplit
+Connects its children in parallel, i.e. the input will be connected to each child, and each child will be connected to the destination.
+
+## RCycle
+Connects every child to itself, as well as the destination.
+
+## RSplitChannels
+A composite component which connects children in parallel (like `RSplit`), and distributes the input signal channels to individual children.
+
+#### Props:
+* `channelCount`: maximum number of channels to distribute
+
+---
 
 # Audio Nodes
 These components correspond to non-deprecated `AudioNode`s in Web Audio. Unless specified otherwise, their props are inherited from ancestor classes + identical to properties of the Web Audio objects.
