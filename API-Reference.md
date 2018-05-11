@@ -4,6 +4,8 @@
 - **Graph components:** used to compose graphs. They do not provide any Web Audio functionality by themselves.
 - **Audio nodes:** wrappers for Web Audio nodes
 
+Component classes listed as **(private)** are not exported, but may be adding props to the descendant classes which are useful to document.
+
 # Base components
 
 ## RAudioContext
@@ -34,6 +36,33 @@ Inherits from `RAudioNode`. Represents any `RAudioNode` that can be connected *t
 ## RScheduledSource (private)
 Inherits from `RAudioNode`. Components which wrap nodes inheriting from the `AudioScheduledSourceNode` class in Web Audio inherit from `RScheduledSource`.
 
-# Audio Nodes
+#### Props:
+* `start`: time when playback should be scheduled (in seconds). If not specified, playback will not start.
+* `stop`: time when playback *end* should be scheduled (in seconds). If not specified, playback will either stop automatically (in case of a non-looped buffer source node) or will not stop until the node is removed, or a new stop time specified (in case of an oscillator, or a constant source node).
 
-These components correspond to non-deprecated `AudioNode`s in Web Audio. Unless otherwise  
+# Audio Nodes
+These components correspond to non-deprecated `AudioNode`s in Web Audio.
+
+## RAnalyser
+Corresponds to Web Audio `AnalyserNode`.
+
+#### Props:
+- 
+
+  RAudioWorklet,
+  RBiquadFilter,
+  RBufferSource,
+  RChannelMerger,
+  RChannelSplitter,
+  RConstantSource,
+  RConvolver,
+  RDelay,
+  RDynamicsCompressor,
+  RGain,
+  RIIRFilter,
+  RMediaElementSource,
+  RMediaStreamSource,
+  ROscillator,
+  RStereoPanner,
+  RPanner,
+  RWaveShaper
