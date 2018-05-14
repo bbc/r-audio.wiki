@@ -89,9 +89,7 @@ Connects its children in a series, i.e. for a list of children [A,B,C] the conne
 ![pipeline](images/r-audio-architecture.png)
 
 #### Inbound branches
-In a `RPipeline`, if a non-connectable node appears between two 
-
-If such a node appears between two other nodes in a RPipeline, an inbound branch must be created. Consider the following graph configuration:
+In a `RPipeline`, if a non-connectable node appears between two other nodes, an inbound branch must be created. Consider the following graph configuration:
 
 ```jsx
 <RPipeline>
