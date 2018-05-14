@@ -85,6 +85,30 @@ Inherits from `RAudioNode`. Components which wrap nodes inheriting from the `Aud
 ## RPipeline
 Connects its children in a series, i.e. for a list of children [A,B,C] the connections will be A -> B -> C.
 
+#### Mechanism diagram
+![pipeline](images/r-audio-architecture.png)
+
+#### Inbound branches
+In a `RPipeline`, if a non-connectable node appears between two 
+
+If such a node appears between two other nodes in a RPipeline, an inbound branch must be created. Consider the following graph configuration:
+
+```jsx
+<RPipeline>
+    <ROscillator start={0} frequency={440} />
+    <RBiquadFilter frequency={5000} />
+    <ROscillator
+        start={0}
+        frequency={2}
+        connectToParam="gain" />
+    <RGain gain={0.5} />
+</RPipeline>
+```
+
+The pipeline is resolved from the end, so RGain will be connected to the nearest preceding connectable node – RBiquadFilter. The second oscillator will constitute an in- bound branch and connect to the gain parameter of RGain. The resulting graph is depicted below:
+
+![pipeline](images/r-audio-inbound-branches.png)
+
 ## RSplit
 Connects its children in parallel, i.e. the input will be connected to each child, and each child will be connected to the destination.
 
@@ -94,10 +118,11 @@ Connects every child to itself, as well as the destination.
 ## RSplitChannels
 A composite component which connects children in parallel (like `RSplit`), and distributes the input signal channels to individual children.
 
-![channels](images/r-audio-channels.png)
-
 #### Props:
 * `channelCount`: maximum number of channels to distribute
+
+#### Composition of RSplitChannels
+![channels](images/r-audio-channels.png)
 
 ---
 
