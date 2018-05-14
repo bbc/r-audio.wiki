@@ -94,6 +94,8 @@ Connects every child to itself, as well as the destination.
 ## RSplitChannels
 A composite component which connects children in parallel (like `RSplit`), and distributes the input signal channels to individual children.
 
+![channels](images/r-audio-channels.png)
+
 #### Props:
 * `channelCount`: maximum number of channels to distribute
 
