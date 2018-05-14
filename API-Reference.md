@@ -103,7 +103,7 @@ In a `RPipeline`, if a non-connectable node appears between two other nodes, an 
 </RPipeline>
 ```
 
-The pipeline is resolved from the end, so RGain will be connected to the nearest preceding connectable node – RBiquadFilter. The second oscillator will constitute an in- bound branch and connect to the gain parameter of RGain. The resulting graph is depicted below:
+The pipeline is resolved from the end, so `RGain` will be connected to the nearest preceding connectable node – `RBiquadFilter`. The second oscillator will constitute an in- bound branch and connect to the `gain` parameter of `RGain`. The resulting graph is depicted below:
 
 ![pipeline](images/r-audio-inbound-branches.png)
 
