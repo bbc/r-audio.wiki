@@ -153,7 +153,7 @@ Corresponds to Web Audio `AudioWorkletNode`.
 
 #### Props:
 * `worklet` (String): the name of an instantiated `AudioWorklet` module. 
-
+* any custom `AudioParam`s specified by the worklet
 
 
 ## RBiquadFilter
