@@ -19,6 +19,7 @@ Component classes listed as **(private)** are not exported, but may be adding pr
   + [RSplit](#rsplit)
   + [RCycle](#rcycle)
   + [RSplitChannels](#rsplitchannels)
+  + [RExtensible](#rextensible)
 - **[Audio Nodes](#audio-nodes)**
   + [RAnalyser](#ranalyser)
   + [RAudioWorklet](#raudioworklet)
@@ -111,7 +112,7 @@ The pipeline is resolved from the end, so `RGain` will be connected to the neare
 Connects its children in parallel, i.e. the input will be connected to each child, and each child will be connected to the destination.
 
 ## RCycle
-Connects every child to itself, as well as the destination.
+Connects every child to the child itself, as well as the destination.
 
 ## RSplitChannels
 A composite component which connects children in parallel (like `RSplit`), and distributes the input signal channels to individual children.
@@ -121,6 +122,47 @@ A composite component which connects children in parallel (like `RSplit`), and d
 
 #### Composition of RSplitChannels
 ![channels](images/r-audio-channels.png)
+
+## RExtensible
+An "abstract" component which can be subclassed to create custom reusable *r-audio* components (subgraphs). The reason for its existence is the fact that *r-audio* can only work with components which are subclassing `RComponent`. 
+
+The subgraph is declared by overriding the `renderGraph` method. Under the hood, it's essentially just a pipeline which renders custom content instead of its children.
+
+#### Props:
+The props can be set arbitrarily and mapped onto various props within the subgraph.
+
+#### Using RExtensible
+
+First, you need to create a subclass of `RExtensible` and override the `renderGraph` method, returning your subgraph.
+
+```jsx
+class DelayLine extends RExtensible {
+  renderGraph() {
+    return (
+      <RCycle>
+        <RPipeline>
+          <RGain gain={this.props.gain}/>
+          <RDelay delayTime={this.props.delayTime}/>
+        </RPipeline>
+      </RCycle>
+    );
+  }
+}
+```
+
+You can then use the custom component in a *r-audio* graph, passing custom props as desired:
+
+```jsx
+render() {
+  return (
+    <RAudioContext>
+      <RPipeline>
+        <DelayLine gain={0.7} delayTime={0.3} />
+      </RPipeline>
+    </RAudioContext>
+  );
+}
+```
 
 ---
 
